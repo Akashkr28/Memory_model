@@ -17,7 +17,8 @@ config = {
         "config": {
             "api_key": OPENAI_API_KEY,
             "model": "text-embedding-3-small"
-        },
+        }
+    },
         "llm": { "provider": "openai", "config": {"api_key": OPENAI_API_KEY, "model": "gpt-4.1"} },
         "vector_store": {
             "provider": "qdrant",
@@ -25,8 +26,7 @@ config = {
                 "host": "vector-db",
                 "port": "6333"
             }
-        }
-    },
+        },
     "graph_store": {
         "provider": "neo4j",
         "config": {
@@ -48,7 +48,6 @@ def chat():
         memories = [
             f"ID: {mem.get("id")} Memory: {mem.get("memory")}" for mem in relevant_memories.get("results")
         ]
-        print("Relevant Memories:", memories)
         
         SYSTEM_PROMPT = f"""
             You are an memory aware assistant which responds to user with context.
